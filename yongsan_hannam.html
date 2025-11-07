@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>용산 한남 뉴타운 재개발 투자지표 | 2025년 분석</title>
+  <meta name="description" content="한남 뉴타운 재개발 진행률 75%, 투자 안정성 S급, 단기 투자 용이성 S급. 30억 진입 프리미엄 재개발 분석.">
+  <meta name="keywords" content="한남뉴타운, 용산재개발, 고급아파트, 투자, 분양">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: 'Malgun Gothic', sans-serif; background: #f9f9fb; padding: 20px; margin: 0; }
+    .container { max-width: 900px; margin: auto; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    h1 { text-align: center; color: #c62828; margin-bottom: 10px; font-size: 28px; }
+    .subtitle { text-align: center; color: #555; font-size: 16px; margin-bottom: 25px; }
+    .chart-container { position: relative; height: 500px; margin: 40px 0; }
+    .note { font-size: 13px; color: #666; text-align: center; line-height: 1.6; margin-top: 20px; }
+    .axis-legend { display: flex; justify-content: center; gap: 12px; margin: 20px 0; flex-wrap: wrap; }
+    .axis-item { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+    .axis-color { width: 12px; height: 12px; border-radius: 50%; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>용산구 - 한남 뉴타운</h1>
+    <p class="subtitle">프리미엄 재개발 | 최소 투자금 30억 | 진행률 75%</p>
+
+    <div class="axis-legend">
+      <div class="axis-item"><div class="axis-color" style="background:#e53935;"></div><span>진행률</span></div>
+      <div class="axis-item"><div class="axis-color" style="background:#fb8c00;"></div><span>투자금↓</span></div>
+      <div class="axis-item"><div class="axis-color" style="background:#1e88e5;"></div><span>안정성</span></div>
+      <div class="axis-item"><div class="axis-color" style="background:#8e24aa;"></div><span>고수익</span></div>
+      <div class="axis-item"><div class="axis-color" style="background:#43a047;"></div><span>장기</span></div>
+      <div class="axis-item"><div class="axis-color" style="background:#fdd835;"></div><span>단기</span></div>
+    </div>
+
+    <div class="chart-container">
+      <canvas id="chart"></canvas>
+    </div>
+
+    <div class="note">
+      데이터: 2025.11 기준 | 투자금 정규화: 100 - (금액/30억×100)<br>
+      출처: 서울시 정비사업 포털, 실거래가 종합
+    </div>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('chart').getContext('2d');
+    const data = { name: "한남", progress: 75, invest: 30, stability: 95, highrisk: 65, long: 40, short: 95 };
+    const normInvest = 100 - (data.invest / 30 * 100);
+    const color = { fill: 'rgba(198, 40, 40, 0.15)', border: '#c62828' };
+
+    new Chart(ctx, {
+      type: 'radar',
+      data: {
+        labels: ['진행률', '투자금↓', '안정성', '고수익', '장기', '단기'],
+        datasets: [{
+          label: '한남 뉴타운',
+          data: [data.progress, normInvest, data.stability, data.highrisk, data.long, data.short],
+          backgroundColor: color.fill,
+          borderColor: color.border,
+          borderWidth: 3,
+          pointBackgroundColor: ['#e53935','#fb8c00','#1e88e5','#8e24aa','#43a047','#fdd835'],
+          pointBorderColor: '#fff',
+          pointBorderWidth: 2,
+          pointRadius: 7,
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: { r: { suggestedMin: 0, suggestedMax: 100, ticks: { stepSize: 25 }, pointLabels: { font: { size: 13, weight: 'bold' } } } },
+        plugins: { legend: { position: 'bottom', labels: { font: { size: 14 } } } }
+      }
+    });
+  </script>
+</body>
+</html>
